@@ -87,3 +87,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - The browser → FastAPI → BEN3 → PNG request flow has been explained.
 - Skip responsive design. Keep BEN3 automatic; do not add manual cleanup, fake output, or before/after comparison.
 - Local and GitHub commit histories are separate. Do not force-push or reset. Next: make GitHub sync reliable, then prepare for deployment (do not deploy yet).
+
+
+## Sync confirmed and next learning step — 16 Dec 2026
+
+- GitHub `main` now contains the project status update, handoff preferences, and README, committed through the signed-in browser.
+- Local `main` is still separate at `28c9620`; the CLI fetch did not finish. No force-push, reset, or local history rewrite was done.
+- The next course-aligned task is deployment readiness for FastAPI + local BEN3. First learn the host requirements and constraints; do not deploy or select a paid service yet.
+- Skip responsive design as requested.
