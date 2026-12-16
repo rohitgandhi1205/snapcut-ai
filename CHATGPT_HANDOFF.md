@@ -135,3 +135,12 @@ ChatGPT account memory and chat history do not automatically transfer to another
 
 - Save and process a new original/output pair before changing the saved image entry. If upload or BEN3 fails, keep the old pair and record unchanged.
 - Once the new pair is safely stored and the record points to it, remove the old files to avoid wasting storage.
+
+
+## Public user image library and admin access — 16 Dec 2026
+
+- Each user's original upload and real BEN3 output should be saved as a linked pair, with the image record owned by that user.
+- Add a homepage Admin button to a protected admin area. Require admin sign-in and check permission on the server for every view, replace, and delete request. A hidden button is not security; do not put database admin secrets in browser code.
+- Admin can view, replace, and delete image records. Replacement means upload a new original, process it with BEN3, and update the same record with the new original/output pair. Keep the old pair if validation or processing fails.
+- Before permanent storage, use temporary staging, allowlisted image formats, actual content/size checks, safe decoding, antivirus scanning if available, and image re-encoding. No scan guarantees a file is fully virus-free.
+- Protect images from other users and define retention/deletion rules. Database, file storage, and malware scanner are not selected. No code/database/provider changes have been made for this plan yet.
