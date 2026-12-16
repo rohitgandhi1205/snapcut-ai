@@ -38,7 +38,7 @@
 
 ## Latest implementation and verification
 
-- `app.js` now accepts files whose browser MIME type starts with `image/` and uses the shared 10 MB error wording. `index.html` uses `accept="image/*"` and describes the limit without listing only PNG/JPG/WebP. `server.py` still checks the actual image with Pillow and now uses matching, plain error text for oversized and invalid/unsupported images. This code change has not yet been verified in a live browser.
+- `app.js` uses the browser MIME type when available, but allows a blank MIME type to proceed to the browser preview and server checks. `index.html` uses `accept="image/*"` and describes the limit without listing only PNG/JPG/WebP. `server.py` checks the actual image with Pillow. The browser and backend use the same 10 MB and unsupported/invalid-image messages. This code change has not yet been verified in a live browser.
 - `server.py` now loads `new_session("ben3")` once and uses it for local automatic background removal.
 - `app.js` was simplified to upload, validate, preview, call the backend, display a returned PNG, and download it. Keep/Remove points and erase/Reset controls were removed.
 - `index.html`, `app.js`, and `styles.css` include the current processing indicator. JavaScript shows it when the request starts and hides it when the request finishes. CSS honors reduced-motion preferences.
@@ -56,6 +56,13 @@
 
 Next small step: guide browser verification of the new messages one case at a time, starting with selecting a readable image, then an over-10-MB file and an invalid/unsupported image. Keep BEN3 automatic; do not add before/after comparison, manual cleanup, or fake output.
 
+## Pause and account handoff — 16 December 2026
+
+- The user paused implementation here to continue from another ChatGPT account. Do not make another feature change until they ask to continue.
+- Current feature files (`app.js`, `index.html`, `server.py`) and planning/handoff notes were synced to the private GitHub repo. Code commit on GitHub: `a5477e4` (`Align image upload validation and errors`). The latest pause details in this handoff still need syncing as a follow-up notes commit.
+- Local Git's latest commit remains `28c9620`. A local commit attempt failed because the workspace denied creating `.git/index.lock`; the current project edits remain uncommitted locally. The five modified files are `app.js`, `index.html`, `server.py`, `PROJECT_PLAN.md`, and `CHATGPT_HANDOFF.md`. The current folder contents include the code feature; GitHub has the feature code too. Do not push until local and remote histories are reconciled.
+- On resuming, start with browser verification only: use a readable image; then, in later small steps, check an over-10-MB file and an invalid/unsupported image. Confirm the visible messages match the notes. The current implementation has not had live browser verification.
+
 ## Learning direction from the YouTube course
 
 - Course themes include UI building, GitHub, local development, external services, deployment, databases, credits, and payments. SnapCut currently uses plain HTML/CSS/JavaScript + FastAPI + local BEN3, so learn the ideas without copying the course’s stack or assuming it uses BEN3.
@@ -64,7 +71,7 @@ Next small step: guide browser verification of the new messages one case at a ti
 
 ## Short continuation prompt
 
-> Continue my SnapCut AI project in `C:\Users\rohit\Documents\AI FS Website Develoment YT`. Read `CHATGPT_HANDOFF.md` and `PROJECT_PLAN.md` first. I am a beginner, so explain in simple Hinglish and work one small feature at a time. BEN3 is the chosen automatic local background-removal model; do not add manual cleanup, before/after comparison, or fake results. Before coding, list changed files and roles; after coding, explain the result, update the planning/handoff notes, and sync SnapCut source/docs to the private repo `https://github.com/rohitgandhi1205/snapcut-ai`. Keep useful tool/model decisions and next steps in the notes. Do not store credentials or include `.venv`, `.rembg-cache`, or `.env` in GitHub.
+> Continue my SnapCut AI project in `C:\Users\rohit\Documents\AI FS Website Develoment YT`. Read `CHATGPT_HANDOFF.md` and `PROJECT_PLAN.md` first. I am a beginner, so explain in simple Hinglish and work one small step at a time. BEN3 is the chosen automatic local model; do not add manual cleanup, before/after comparison, or fake results. Current pause point: image-format/10 MB validation and matching error-message code is in `app.js`, `index.html`, and `server.py`, synced to private GitHub commit `a5477e4`; live browser verification is still pending. First guide me through checking one readable image, then wait before moving on to the oversized/invalid cases. Update and sync the notes after this handoff status. Do not store credentials or include `.venv`, `.rembg-cache`, or `.env` in GitHub. Do not push local Git until its history is reconciled with the GitHub snapshot.
 
 ## Account handoff limitation
 

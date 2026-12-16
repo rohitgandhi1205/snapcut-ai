@@ -54,6 +54,7 @@ Build a useful image background-removal website while learning web development a
 - Git 2.56 is installed. Recent local checkpoints include `7d60231`, `6e319c0`, and `28c9620`; the local branch is `main`, and `origin` points to `https://github.com/rohitgandhi1205/snapcut-ai.git`.
 - The private GitHub repository currently has a 14-file snapshot on `main`, uploaded through the signed-in browser. `.venv/`, `.rembg-cache/`, `__pycache__/`, and `.env` files were not uploaded.
 - The browser upload created a GitHub snapshot commit separate from the local history. The local Git credential helper had no usable saved sign-in, and no password/token was read or saved. Sync changed SnapCut files and notes to the private repo through the signed-in browser after each project task; do not try a command-line push until the histories are reconciled.
+- Latest feature code was synced to GitHub commit `a5477e4` (`Align image upload validation and errors`). The pause/handoff details are being added to the notes now. Local Git still ends at `28c9620`; a commit attempt was blocked when the workspace denied `.git/index.lock`, so the current feature and note edits remain uncommitted locally.
 - The user wants SnapCut source and planning notes updated in the private repo as development continues. This applies to this project only; never include credentials, `.env`, `.venv`, or model cache.
 - Keep the model comparison decision: BEN3 looked best so far on the butterfly/flower sample; manual brush cleanup and fake outputs are unwanted.
 
