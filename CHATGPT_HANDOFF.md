@@ -107,3 +107,11 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Write in simple Hindi and simple English. Avoid difficult Hindi, heavily mixed Hinglish, and long technical explanations.
 - The user wants to learn vibe coding and use AI to build the website, not study coding internals or detailed technical flows. Keep technical notes short and explain only what helps with the current step.
 - Teach one small step at a time: explain what to ask AI, help review the result, and describe what should visibly change. Suggest one clear copy-paste prompt for the next step.
+
+
+## Online readiness checkpoint — 16 Dec 2026
+
+- Local app start is documented in `README.md`; that command is for development and uses auto-reload. A production start setting is not defined yet.
+- BEN3 is about 434 MB, stays outside GitHub in `.rembg-cache/`, and loads on the first background-removal request. If the model is missing, it can be downloaded into the cache.
+- Before deployment, check server memory and processing power, model storage, the 10 MB upload limit, enough processing time, and the image privacy policy.
+- No hosting service has been selected and the website has not been deployed.
