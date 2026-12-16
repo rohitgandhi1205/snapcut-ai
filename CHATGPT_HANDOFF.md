@@ -55,6 +55,12 @@
 
 Next app step: align browser and backend image-format/size checks, then explain and verify valid, oversized, and invalid-file messages. Sync changed project files and notes to the private GitHub repo after the task. Keep BEN3 automatic; do not add before/after comparison, manual cleanup, or fake output.
 
+## Learning direction from the YouTube course
+
+- Course themes include UI building, GitHub, local development, external services, deployment, databases, credits, and payments. SnapCut currently uses plain HTML/CSS/JavaScript + FastAPI + local BEN3, so learn the ideas without copying the course’s stack or assuming it uses BEN3.
+- Recommended order: finish local upload/result/error behavior; add a simple setup `README.md`; learn small front-end/backend changes and basic checks; deploy after the local version is stable; consider database only for saved accounts/history; consider payments/credits last, only if there is a real product need.
+- For a beginner, keep one small visible outcome per step and explain what the browser sends, what FastAPI does, and what the model returns. Do not add database or payment work to the current local feature stage.
+
 ## Short continuation prompt
 
 > Continue my SnapCut AI project in `C:\Users\rohit\Documents\AI FS Website Develoment YT`. Read `CHATGPT_HANDOFF.md` and `PROJECT_PLAN.md` first. I am a beginner, so explain in simple Hinglish and work one small feature at a time. BEN3 is the chosen automatic local background-removal model; do not add manual cleanup, before/after comparison, or fake results. Before coding, list changed files and roles; after coding, explain the result, update the planning/handoff notes, and sync SnapCut source/docs to the private repo `https://github.com/rohitgandhi1205/snapcut-ai`. Keep useful tool/model decisions and next steps in the notes. Do not store credentials or include `.venv`, `.rembg-cache`, or `.env` in GitHub.

@@ -62,11 +62,15 @@ Next small app step: align the browser and backend image-format/size checks, the
 
 ## Later learning steps
 
-1. Understand the browser-to-FastAPI request and response.
-2. Improve loading, error, and retry states.
-3. Improve accessible result/download behavior and add a beginner-friendly setup README.
-4. Learn basic automated checks and safer upload handling.
-5. Only after the local version is stable, learn deployment, storage, and privacy tradeoffs.
+The YouTube course introduces UI building, GitHub, local development, external services, deployment, database, and payments. SnapCut uses a different stack and BEN3 model, so follow the course ideas while keeping this project’s working FastAPI + plain HTML/CSS/JavaScript setup.
+
+1. Finish reliable local behavior: consistent upload validation, clear errors, and understanding the browser-to-FastAPI request/response.
+2. Add a beginner-friendly `README.md` with setup/run instructions; keep each project change in local Git and sync it to the private GitHub repo.
+3. Learn the front end and backend through small changes, then add basic automated checks and safer upload handling.
+4. Deploy only after the local app is stable; learn what changes when the BEN3 model runs on a hosted server (cost, memory, speed, and privacy).
+5. Add a database only when SnapCut needs to save user accounts or job history. Add credits/payments after there is a working deployed product and a clear reason to charge.
+
+Suggestion: use the course’s GitHub and deployment chapters as learning references, but defer its payment, credit, and database features. They are not needed for today’s local background-removal app and would add several new ideas at once.
 
 ## Current limitations
 
