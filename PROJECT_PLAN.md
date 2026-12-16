@@ -79,3 +79,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - BEN3 is the best automatic option tested so far, not a guarantee that every image will have perfect edges.
 - This is a local learning setup; model weights must be available on the computer that runs the server.
 - Review BEN3 model/repository license terms before commercial use.
+
+
+## Current learning status — 16 Dec 2026
+
+- The local README.md is added, and the user confirms its startup steps work.
+- The browser → FastAPI → BEN3 → PNG request flow has been explained.
+- Skip responsive design. Keep BEN3 automatic; do not add manual cleanup, fake output, or before/after comparison.
+- Local and GitHub commit histories are separate. Do not force-push or reset. Next: make GitHub sync reliable, then prepare for deployment (do not deploy yet).
