@@ -115,3 +115,11 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - BEN3 is about 434 MB, stays outside GitHub in `.rembg-cache/`, and loads on the first background-removal request. If the model is missing, it can be downloaded into the cache.
 - Before deployment, check server memory and processing power, model storage, the 10 MB upload limit, enough processing time, and the image privacy policy.
 - No hosting service has been selected and the website has not been deployed.
+
+
+## User's launch goal and image-library request — 16 Dec 2026
+
+- User wants to use SnapCut personally first, then aim for a public launch without charging users.
+- Future feature: save uploaded and processed images, view, update, and delete them. Clarify what “update” means before implementation.
+- Course map: Cloudinary for image hosting; Supabase for database, credits and account/settings data; n8n + ClipDrop for the video's processing flow. SnapCut uses FastAPI + local BEN3; do not replace the stack automatically.
+- Free public use is the goal, not a promise of unlimited hosting, storage, or processing. Check limits before choosing a service or deploying.
