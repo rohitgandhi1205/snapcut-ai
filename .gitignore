@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.rembg-cache/
+
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example

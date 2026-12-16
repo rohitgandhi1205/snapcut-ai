@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Choose an image and preview it in SnapCut AI."
+    />
+    <title>SnapCut AI — Image Preview</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#main" aria-label="SnapCut AI home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>SnapCut <span class="brand-light">AI</span></span>
+        </a>
+        <span class="step-label">STEP 1 OF 3</span>
+      </header>
+
+      <section class="workspace" id="main" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A clean cut starts here</p>
+          <h1 id="page-title">Choose your image</h1>
+          <p class="intro-copy">
+            Pick a photo to preview. It stays in your browser until you send it to the local server.
+          </p>
+        </div>
+
+        <div class="upload-card">
+          <label class="upload-area" for="image-file">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="upload-title">Choose an image to preview or <span>browse files</span></span>
+            <span class="upload-hint" id="upload-hint">PNG, JPG or WebP · up to 10 MB</span>
+            <input
+              id="image-file"
+              class="visually-hidden"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              aria-describedby="upload-hint upload-message"
+            />
+          </label>
+
+          <p class="upload-message" id="upload-message" role="status" aria-live="polite">
+            No image selected yet.
+          </p>
+          <div class="processing-indicator" id="processing-indicator" hidden aria-hidden="true">
+            <span></span>
+          </div>
+
+          <section class="preview-panel" id="preview-panel" aria-labelledby="preview-title" hidden>
+            <div class="preview-heading">
+              <div>
+                <h2 id="preview-title">Image preview</h2>
+                <p id="file-details" class="file-details"></p>
+              </div>
+              <button class="remove-button" id="remove-image" type="button">Remove</button>
+            </div>
+            <div class="image-frame">
+              <img id="image-preview" alt="Preview of the selected image" />
+            </div>
+            <div class="preview-heading preview-actions">
+              <p class="file-details">BEN3 automatically finds the subject using your local server.</p>
+              <button class="remove-button" id="remove-background" type="button" disabled>
+                Remove Background
+              </button>
+            </div>
+
+            <section class="result-panel" id="result-panel" aria-labelledby="result-title" hidden>
+              <div class="preview-heading">
+                <div>
+                  <h2 id="result-title">Background removed</h2>
+                  <p class="file-details">PNG result from the local AI model</p>
+                </div>
+              </div>
+              <div class="result-tools" id="result-tools" hidden>
+                <button class="remove-button" id="download-result" type="button">Download PNG</button>
+              </div>
+              <div class="image-frame">
+                <canvas id="result-canvas" aria-label="Background-removed image with a transparent background."></canvas>
+              </div>
+            </section>
+          </section>
+        </div>
+
+        <p class="privacy-note">
+          <span aria-hidden="true">🔒</span>
+          Clicking the button sends your image to this local server for background removal.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
