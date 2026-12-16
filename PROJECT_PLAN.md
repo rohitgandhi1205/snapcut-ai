@@ -125,3 +125,9 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 
 - The user clarified that updating an image means uploading a new original, running BEN3 again, and replacing the original and processed output together in the same image entry.
 - Keep both files linked to one database record. Store the image files in file storage; keep their details and file references in the database. Decide how to handle the old files before implementation.
+
+
+## Safe image replacement rule — 16 Dec 2026
+
+- Upload and process the new image before changing the saved entry. If upload or BEN3 processing fails, keep the old original and result available.
+- After the new original and result are safely stored and the database entry points to them, remove the old files so they do not continue using storage.
