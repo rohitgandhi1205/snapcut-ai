@@ -140,3 +140,15 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Admin actions: view stored image records, replace a pair by uploading a new original and processing it with BEN3, and delete a record. If new validation or processing fails, retain the old pair.
 - Before permanent storage, stage uploads temporarily, allowlist image formats, check actual content and size, safely decode, run antivirus scanning if available, and re-encode supported images. No scan can guarantee a file is fully virus-free; do not make that promise.
 - Protect each user's images from other users and define image retention/deletion rules. Database, file-storage service, and antivirus tool are not chosen. No app code or database has been changed for this plan yet.
+
+
+## Current access, privacy, and learning goal — 16 Dec 2026
+
+- The user confirms that real users' original uploads and genuine BEN3 outputs should be saved as a linked pair, with a database record created after successful processing. Tell users clearly before upload that both images are saved, who can view them, and how deletion works.
+- SnapCut is for personal learning and selected users through a hosted link, not an open public service. A link can be forwarded, so protect access with sign-in or another suitable access gate before selected users can upload.
+- Use sample images separately to learn CRUD first. Build view, replace (new original + new BEN3 output in the same record), and delete on sample records, then apply the same steps to real-user records with strict access checks. A failed replacement must leave the old image pair untouched.
+- Add an Admin entry and protected admin area. Require admin sign-in and check permission on every server request. Restrict real user images to the image owner and authorized admin. Clearly explain retention and delete both image files and the database record when deletion is requested.
+- Before permanent storage, check actual image content and size, safely decode/re-encode, and use antivirus scanning if available. Do not promise 100% virus-free files.
+- Free hosting is required but not guaranteed to support BEN3. The model is about 434 MB; free services can have compute limits, sleep, and erase local files on restart. Check current limits and test before choosing a provider. No provider is selected and nothing is deployed.
+- Learning order: local CRUD with sample images; real-user image storage with privacy/access safeguards; access gate for selected users; review free-hosting/BEN3 limits; deploy only after protected testing. Skip responsive design and credits/payments. Teach one small step at a time in simple Hindi/simple English, list files before edits, and suggest one copy-paste prompt.
+- No code, database, hosting provider, or deployment has been changed for this direction.
