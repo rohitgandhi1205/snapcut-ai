@@ -152,3 +152,10 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Free hosting is required but not guaranteed to support BEN3. The model is about 434 MB; free services can have compute limits, sleep, and erase local files on restart. Check current limits and test before choosing a provider. No provider is selected and nothing is deployed.
 - Learning order: local CRUD with sample images; real-user image storage with privacy/access safeguards; access gate for selected users; review free-hosting/BEN3 limits; deploy only after protected testing. Skip responsive design and credits/payments. Teach one small step at a time in simple Hindi/simple English, list files before edits, and suggest one copy-paste prompt.
 - No code, database, hosting provider, or deployment has been changed for this direction.
+
+
+## Shared image library decision — 16 Dec 2026
+
+- Sample images and real users' images will use the same image library and the same view, replace, and delete controls. Tag each record as Sample or User and attach an owner. Admin can manage both types; each user can access only their own images.
+- Build and learn the shared CRUD on sample records first, then enable it for real-user pairs with the same controls and strict access checks.
+- Next small step: plan a sample record with original file, BEN3 output, filename/date, Sample/User label, and owner.
