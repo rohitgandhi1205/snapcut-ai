@@ -95,3 +95,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Local `main` is still separate at `28c9620`; the CLI fetch did not finish. No force-push, reset, or local history rewrite was done.
 - The next course-aligned task is deployment readiness for FastAPI + local BEN3. First learn the host requirements and constraints; do not deploy or select a paid service yet.
 - Skip responsive design as requested.
+
+
+## Git sync and next learning step — 16 Dec 2026
+
+- A read-only `git fetch origin` succeeded. Remote `main` is `d8c1b4a`; local `main` has 3 commits, remote has 9, and they have no common ancestor. No push, merge, reset, or history rewrite was done.
+- Local source files `app.js`, `index.html`, and `server.py` match the GitHub versions. README is tracked on GitHub; local README is untracked. Keep `output/`, credentials, `.env`, `.venv`, and `.rembg-cache` out of the repository.
+- GitHub notes are being updated through its signed-in browser editor while local history remains untouched. Do not push local `main` until there is a safe history reconciliation plan.
+- Next step: deployment readiness for FastAPI + local BEN3. Learn the hosting requirements and limits only; do not deploy or select a paid service. Skip responsive design.
