@@ -119,3 +119,9 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Planned image library: save uploaded and processed images, view them, update them, and delete them. Clarify what “update” means before building it.
 - In the reference video, Cloudinary is used for image hosting; Supabase is used for database, credits, and account/settings data; n8n + ClipDrop power the image-processing flow. SnapCut currently uses FastAPI + local BEN3; keep that stack unless the user later chooses a change.
 - Free public use is the goal, but storage and processing may have limits. Check those before choosing or deploying; do not promise unlimited free use.
+
+
+## Image-library replacement rule — 16 Dec 2026
+
+- The user clarified that updating an image means uploading a new original, running BEN3 again, and replacing the original and processed output together in the same image entry.
+- Keep both files linked to one database record. Store the image files in file storage; keep their details and file references in the database. Decide how to handle the old files before implementation.
