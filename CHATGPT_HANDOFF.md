@@ -162,3 +162,12 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Sample images and real users' images will use the same image library and the same view, replace, and delete controls. Tag each record as Sample or User and attach an owner. Admin can manage both types; each user can access only their own images.
 - Build and learn the shared CRUD on sample records first, then enable the same controls for real-user image pairs with strict access checks.
 - Next: plan a sample record with original file, BEN3 output, filename/date, Sample/User label, and owner.
+
+
+## Link-only access decision — 16 Dec 2026
+
+- No end-user accounts, passwords, or login are planned. Visitors use the hosted link; anyone who receives it can open it and may forward it. The link does not restrict access, so keep the site unlisted and do not describe it as selected-user-only.
+- This supersedes earlier notes about an end-user access gate, owner field, or per-user image access/history. Without end-user login, do not claim verified ownership.
+- Keep a separate protected Admin sign-in for the shared Sample/User image library and CRUD. Visitors see their current result; the saved library is Admin-only.
+- Save each real original with its genuine BEN3 output and tell visitors clearly about storage and deletion.
+- Next: plan one sample record with original, output, filename/date, and Sample/User label. No code, database, or hosting changed in this decision.
