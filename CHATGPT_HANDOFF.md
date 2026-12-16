@@ -129,3 +129,9 @@ ChatGPT account memory and chat history do not automatically transfer to another
 
 - The user clarified that updating an image means uploading a new original, processing it again with BEN3, and replacing the original and processed output together in the same image entry.
 - Keep both files linked to one database record. Store image files in file storage; keep their details and file references in the database. Decide how to handle the old files before implementing replacement.
+
+
+## Safe image replacement rule — 16 Dec 2026
+
+- Save and process a new original/output pair before changing the saved image entry. If upload or BEN3 fails, keep the old pair and record unchanged.
+- Once the new pair is safely stored and the record points to it, remove the old files to avoid wasting storage.
