@@ -131,3 +131,12 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 
 - Upload and process the new image before changing the saved entry. If upload or BEN3 processing fails, keep the old original and result available.
 - After the new original and result are safely stored and the database entry points to them, remove the old files so they do not continue using storage.
+
+
+## Public user image library and admin access — 16 Dec 2026
+
+- Automatically save each user's original upload and real BEN3 output as a linked pair, with an image record owned by that user.
+- Add a homepage Admin button leading to a protected admin area. Require admin sign-in and check permission on the server for every view, replace, and delete request. Hiding the button is not security; never put database admin secrets in browser code.
+- Admin actions: view stored image records, replace a pair by uploading a new original and processing it with BEN3, and delete a record. If new validation or processing fails, retain the old pair.
+- Before permanent storage, stage uploads temporarily, allowlist image formats, check actual content and size, safely decode, run antivirus scanning if available, and re-encode supported images. No scan can guarantee a file is fully virus-free; do not make that promise.
+- Protect each user's images from other users and define image retention/deletion rules. Database, file-storage service, and antivirus tool are not chosen. No app code or database has been changed for this plan yet.
