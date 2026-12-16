@@ -155,3 +155,10 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Free hosting is required but not guaranteed for BEN3. The model is about 434 MB; free plans may sleep, limit processing, or erase local files after restart. Check current limits and test before choosing. No host is selected and no deployment has happened.
 - Next: plan one local sample-image record (original, output, filename/date), then build sample CRUD one small feature at a time. Later add real-user storage, selected-user access protection, and free-host readiness before deployment. Skip responsive design and credits/payments. Teach with simple Hindi/simple English, file roles before code, short explanation after, and one copy-paste prompt.
 - No app code, database, host, or deployment has been changed for this plan.
+
+
+## Shared CRUD clarification — 16 Dec 2026
+
+- Sample images and real users' images will use the same image library and the same view, replace, and delete controls. Tag each record as Sample or User and attach an owner. Admin can manage both types; each user can access only their own images.
+- Build and learn the shared CRUD on sample records first, then enable the same controls for real-user image pairs with strict access checks.
+- Next: plan a sample record with original file, BEN3 output, filename/date, Sample/User label, and owner.
