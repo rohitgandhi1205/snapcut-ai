@@ -103,3 +103,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Local source files `app.js`, `index.html`, and `server.py` match the GitHub versions. README is tracked on GitHub; local README is untracked. Keep `output/`, credentials, `.env`, `.venv`, and `.rembg-cache` out of the repository.
 - GitHub notes are being updated through its signed-in browser editor while local history remains untouched. Do not push local `main` until there is a safe history reconciliation plan.
 - Next step: deployment readiness for FastAPI + local BEN3. Learn the hosting requirements and limits only; do not deploy or select a paid service. Skip responsive design.
+
+
+## Online readiness — review only
+
+- Local start command in `README.md` uses auto-reload for development; production start settings are not defined yet.
+- BEN3 is about 434 MB, stored outside GitHub in `.rembg-cache/`, and loads on the first background-removal request. If missing, it can be downloaded into the cache.
+- Before deployment, check server memory and processing power, model storage, the 10 MB upload limit, enough processing time, and the image privacy policy.
+- No hosting service has been selected and the app has not been deployed.
