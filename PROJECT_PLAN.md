@@ -111,3 +111,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - BEN3 is about 434 MB, stored outside GitHub in `.rembg-cache/`, and loads on the first background-removal request. If missing, it can be downloaded into the cache.
 - Before deployment, check server memory and processing power, model storage, the 10 MB upload limit, enough processing time, and the image privacy policy.
 - No hosting service has been selected and the app has not been deployed.
+
+
+## User's public-launch goal — 16 Dec 2026
+
+- The user wants to use SnapCut personally first, then aim for a public launch without charging users.
+- Planned image library: save uploaded and processed images, view them, update them, and delete them. Clarify what “update” means before building it.
+- In the reference video, Cloudinary is used for image hosting; Supabase is used for database, credits, and account/settings data; n8n + ClipDrop power the image-processing flow. SnapCut currently uses FastAPI + local BEN3; keep that stack unless the user later chooses a change.
+- Free public use is the goal, but storage and processing may have limits. Check those before choosing or deploying; do not promise unlimited free use.
