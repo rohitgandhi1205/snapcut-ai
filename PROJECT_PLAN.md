@@ -159,3 +159,12 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Sample images and real users' images will use the same image library and the same view, replace, and delete controls. Tag each record as Sample or User and attach an owner. Admin can manage both types; each user can access only their own images.
 - Build and learn the shared CRUD on sample records first, then enable it for real-user pairs with the same controls and strict access checks.
 - Next small step: plan a sample record with original file, BEN3 output, filename/date, Sample/User label, and owner.
+
+
+## Link-only visitor access — 16 Dec 2026
+
+- No end-user accounts, passwords, or login. Visitors use the hosted link; anyone who gets it can open it and may forward it, so the link does not restrict access. Keep the site unlisted.
+- Separate Admin sign-in protects the shared Sample/User image library and its CRUD. Visitors see their current result, not the saved library.
+- Save each real original with its genuine BEN3 output and explain storage/deletion to visitors. Without end-user login, do not claim verified image ownership or per-user history.
+- Next: plan a sample record with original, output, filename/date, and Sample/User label. No code, database, or hosting changes in this decision.
+- This latest choice supersedes earlier notes in this file about a selected-user access gate, end-user ownership, or per-user image access: none is planned while there is no end-user login.
