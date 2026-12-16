@@ -123,3 +123,9 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Future feature: save uploaded and processed images, view, update, and delete them. Clarify what “update” means before implementation.
 - Course map: Cloudinary for image hosting; Supabase for database, credits and account/settings data; n8n + ClipDrop for the video's processing flow. SnapCut uses FastAPI + local BEN3; do not replace the stack automatically.
 - Free public use is the goal, not a promise of unlimited hosting, storage, or processing. Check limits before choosing a service or deploying.
+
+
+## Image-library replacement rule — 16 Dec 2026
+
+- The user clarified that updating an image means uploading a new original, processing it again with BEN3, and replacing the original and processed output together in the same image entry.
+- Keep both files linked to one database record. Store image files in file storage; keep their details and file references in the database. Decide how to handle the old files before implementing replacement.
