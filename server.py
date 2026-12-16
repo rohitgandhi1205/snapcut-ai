@@ -58,7 +58,7 @@ async def read_validated_image(file: UploadFile):
     except (UnidentifiedImageError, OSError, ValueError):
         raise HTTPException(
             status_code=415,
-            detail="The uploaded file is not a supported, valid image.",
+            detail="This image format is not supported or the file is invalid.",
         ) from None
 
     return image_bytes, image_format

@@ -16,7 +16,7 @@
 - Backend: `server.py` (FastAPI).
 - Python environment: `.venv`; Python 3.13.17 x64 was installed earlier.
 - UI is served at `http://127.0.0.1:8000/`; API docs are at `http://127.0.0.1:8000/docs`.
-- Upload preview accepts PNG/JPG/WebP up to 10 MB in the browser. The backend verifies image data and rejects files over 10 MB.
+- The browser file picker accepts image MIME types up to 10 MB. The backend independently checks that Pillow can read the actual file and applies the same 10 MB limit. Unsupported/corrupt-image and oversized-file messages now match the browser wording; browser verification is pending.
 - Clicking “Remove Background” sends the selected image to `POST /api/remove-background` on the local server. The API uses `rembg` with the automatic `ben3` model and responds with a transparent PNG.
 - While that request is waiting, the page shows an indeterminate animated progress bar; it does not invent a percentage or completion time.
 - Result is shown on a checkerboard canvas and can be downloaded as PNG. There are no SAM prompt points or manual erase controls.
@@ -38,6 +38,7 @@
 
 ## Latest implementation and verification
 
+- `app.js` now accepts files whose browser MIME type starts with `image/` and uses the shared 10 MB error wording. `index.html` uses `accept="image/*"` and describes the limit without listing only PNG/JPG/WebP. `server.py` still checks the actual image with Pillow and now uses matching, plain error text for oversized and invalid/unsupported images. This code change has not yet been verified in a live browser.
 - `server.py` now loads `new_session("ben3")` once and uses it for local automatic background removal.
 - `app.js` was simplified to upload, validate, preview, call the backend, display a returned PNG, and download it. Keep/Remove points and erase/Reset controls were removed.
 - `index.html`, `app.js`, and `styles.css` include the current processing indicator. JavaScript shows it when the request starts and hides it when the request finishes. CSS honors reduced-motion preferences.
@@ -53,7 +54,7 @@
 
 ## Suggested next step
 
-Next app step: align browser and backend image-format/size checks, then explain and verify valid, oversized, and invalid-file messages. Sync changed project files and notes to the private GitHub repo after the task. Keep BEN3 automatic; do not add before/after comparison, manual cleanup, or fake output.
+Next small step: guide browser verification of the new messages one case at a time, starting with selecting a readable image, then an over-10-MB file and an invalid/unsupported image. Keep BEN3 automatic; do not add before/after comparison, manual cleanup, or fake output.
 
 ## Learning direction from the YouTube course
 

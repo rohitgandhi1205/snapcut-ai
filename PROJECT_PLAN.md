@@ -18,6 +18,7 @@ Build a useful image background-removal website while learning web development a
 - [x] Verify in the browser that the progress bar appears during BEN3 processing and disappears when the real result is shown.
 - [x] Download the generated PNG and confirm its RGBA alpha channel contains transparent pixels.
 - [x] Run BEN3 on a second, different photo: a 2.50 MB portrait with fine hair against a light sky/background; inspect the result in the browser.
+- [x] Align upload checks: the browser accepts image MIME types and files up to 10 MB; the backend confirms Pillow can read the actual image and uses matching size/invalid-image messages. Browser verification is still to do.
 - [x] Initialize local Git on `main` and create the first checkpoint (`7d60231`); exclude the virtual environment, model cache, and secret environment files.
 - [x] Create private GitHub repository `rohitgandhi1205/snapcut-ai` and upload the 14 tracked project files; keep local caches and environment out.
 - [x] Remove manual Keep/Remove markers and brush cleanup from the interface.
@@ -27,7 +28,7 @@ Build a useful image background-removal website while learning web development a
 ## How the current flow works
 
 1. `index.html` provides the upload and result sections.
-2. `app.js` checks the selected file (PNG, JPG/JPEG, or WebP; maximum 10 MB), makes a browser preview, and enables the button.
+2. `app.js` checks that the selected file is an image and is no larger than 10 MB, makes a browser preview, and enables the button. `server.py` then confirms Pillow can read the actual file and checks the same size limit.
 3. Clicking “Remove Background” posts the actual image to the local FastAPI server and shows a moving progress bar while waiting for its response.
 4. `server.py` checks the upload again, runs BEN3 locally, and returns a transparent PNG.
 5. `app.js` displays the returned PNG and converts the canvas to a downloadable PNG when asked.
@@ -58,7 +59,7 @@ Build a useful image background-removal website while learning web development a
 
 ## Next small step
 
-Next small app step: align the browser and backend image-format/size checks, then explain and verify valid, oversized, and invalid file messages. After the feature, sync changed source and notes to the private GitHub repository. Do not add before/after comparison, manual cleanup, or fake results.
+Next small step: verify the updated messages in the browser, one case at a time: a readable image, a file over 10 MB, and an invalid or unsupported image. Do not add before/after comparison, manual cleanup, or fake results.
 
 ## Later learning steps
 

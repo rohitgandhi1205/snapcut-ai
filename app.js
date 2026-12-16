@@ -14,7 +14,7 @@ const removeBackgroundButton = document.querySelector('#remove-background');
 const downloadResultButton = document.querySelector('#download-result');
 const removeBackgroundButtonLabel = removeBackgroundButton.textContent;
 
-const allowedTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
+const invalidImageMessage = 'This image format is not supported or the file is invalid.';
 const maxFileSize = 10 * 1024 * 1024;
 let previewUrl = null;
 let selectedFile = null;
@@ -51,16 +51,16 @@ function formatFileSize(bytes) {
 function handleFile(file) {
   if (!file) return;
 
-  if (!allowedTypes.has(file.type)) {
+  if (file.type && !file.type.startsWith('image/')) {
     clearPreview();
-    showMessage('Please choose a PNG, JPG or WebP image.', true);
+    showMessage(invalidImageMessage, true);
     imageInput.value = '';
     return;
   }
 
   if (file.size > maxFileSize) {
     clearPreview();
-    showMessage('This image is over 10 MB. Choose a smaller file.', true);
+    showMessage('Image must be 10 MB or smaller.', true);
     imageInput.value = '';
     return;
   }
@@ -172,7 +172,7 @@ uploadArea.addEventListener('drop', (event) => {
 
 imagePreview.addEventListener('error', () => {
   clearPreview();
-  showMessage('This file could not be opened as an image. Try another file.', true);
+  showMessage(invalidImageMessage, true);
 });
 
 removeImageButton.addEventListener('click', () => {
