@@ -100,3 +100,10 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Local `app.js`, `index.html`, and `server.py` match the GitHub source. The local `README.md` is untracked; GitHub already has its README. Local plan/handoff files have edits; `output/` contains account-transfer files and stays out of GitHub.
 - Treat GitHub `main` as the shared copy for browser-based updates for now. Keep the local history intact; do not push until a deliberate, safe reconciliation plan is ready.
 - Next learning step: deployment readiness for FastAPI + local BEN3, with no deployment or paid-host choice yet.
+
+
+## Updated learning and language preference — 16 Dec 2026
+
+- Write in simple Hindi and simple English. Avoid difficult Hindi, heavily mixed Hinglish, and long technical explanations.
+- The user wants to learn vibe coding and use AI to build the website, not study coding internals or detailed technical flows. Keep technical notes short and explain only what helps with the current step.
+- Teach one small step at a time: explain what to ask AI, help review the result, and describe what should visibly change. Suggest one clear copy-paste prompt for the next step.
