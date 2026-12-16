@@ -76,3 +76,12 @@ Next small step: guide browser verification of the new messages one case at a ti
 ## Account handoff limitation
 
 ChatGPT account memory and chat history do not automatically transfer to another account. These files are concise handoff notes, not a verbatim copy of the full conversation. Upload them with the project files to continue elsewhere.
+
+
+## Current instructions and status — 16 Dec 2026
+
+- Teach as a beginner in natural Hinglish/simple English. Use one small step at a time, list file roles before edits, explain the code after, and suggest one copy-paste prompt for each next task.
+- Skip responsive-design work. BEN3 automatic only; no manual cleanup, fake results, or before/after comparison.
+- The user confirms README startup steps and project testing work. The browser → FastAPI → BEN3 → PNG flow has been explained.
+- The video order is planning/UI → GitHub/local setup → upload debugging → backend API/AI → deployment → payments/database. SnapCut already uses local FastAPI + BEN3 instead of video n8n + ClipDrop.
+- GitHub main history is separate from local main. Plan status was updated in commit 7049f78. Do not force-push or reset. Continue with safe sync, then deployment readiness; do not deploy yet. Exclude output/, credentials, .env, .venv, and .rembg-cache.
