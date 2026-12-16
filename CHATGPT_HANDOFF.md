@@ -144,3 +144,14 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Admin can view, replace, and delete image records. Replacement means upload a new original, process it with BEN3, and update the same record with the new original/output pair. Keep the old pair if validation or processing fails.
 - Before permanent storage, use temporary staging, allowlisted image formats, actual content/size checks, safe decoding, antivirus scanning if available, and image re-encoding. No scan guarantees a file is fully virus-free.
 - Protect images from other users and define retention/deletion rules. Database, file storage, and malware scanner are not selected. No code/database/provider changes have been made for this plan yet.
+
+
+## Current continuation and user-image storage direction — 16 Dec 2026
+
+- The user confirms real users' original uploads and genuine BEN3 outputs must be saved as a linked pair, with a database record created after successful processing. Explain storage, access, and deletion to users before upload. This corrects any prior note that suggested deleting all real-user images after processing.
+- The site will be hosted for selected users through a link, not opened as a public service. Because links can be forwarded, add sign-in or another suitable access gate before accepting real images. Keep each user's images limited to that user and authorized admin.
+- Use sample images separately to learn CRUD first. Practice view, replace (new original + BEN3 output in the same record), and delete. Later apply it to real-user records. A failed replacement keeps the old pair.
+- Admin area: homepage entry, admin sign-in, and server-side permission checks for every view/update/delete operation. Add clear retention rules and delete both stored files and the database entry on request. Validate actual content and size, safely decode/re-encode, and scan for malware if available; never promise a perfect virus-free guarantee.
+- Free hosting is required but not guaranteed for BEN3. The model is about 434 MB; free plans may sleep, limit processing, or erase local files after restart. Check current limits and test before choosing. No host is selected and no deployment has happened.
+- Next: plan one local sample-image record (original, output, filename/date), then build sample CRUD one small feature at a time. Later add real-user storage, selected-user access protection, and free-host readiness before deployment. Skip responsive design and credits/payments. Teach with simple Hindi/simple English, file roles before code, short explanation after, and one copy-paste prompt.
+- No app code, database, host, or deployment has been changed for this plan.
