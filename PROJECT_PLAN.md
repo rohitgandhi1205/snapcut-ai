@@ -19,6 +19,7 @@ Build a useful image background-removal website while learning web development a
 - [x] Download the generated PNG and confirm its RGBA alpha channel contains transparent pixels.
 - [x] Run BEN3 on a second, different photo: a 2.50 MB portrait with fine hair against a light sky/background; inspect the result in the browser.
 - [x] Initialize local Git on `main` and create the first checkpoint (`7d60231`); exclude the virtual environment, model cache, and secret environment files.
+- [x] Create private GitHub repository `rohitgandhi1205/snapcut-ai` and upload the 14 tracked project files; keep local caches and environment out.
 - [x] Remove manual Keep/Remove markers and brush cleanup from the interface.
 - [x] Keep the BEN3 model weight in `.rembg-cache/`, excluded from source control.
 - [x] Update handoff notes and verify JavaScript syntax plus a real backend result.
@@ -49,18 +50,21 @@ Build a useful image background-removal website while learning web development a
 - FastAPI + Uvicorn serve the page and API on `127.0.0.1:8000`; Pillow validates and reads image files.
 - `rembg[cpu]` runs the BEN3 ONNX model locally. BEN3 weights (`.rembg-cache/models/ben3/ben3.onnx`, about 434 MB) are kept out of source control.
 - The browser uses plain HTML, CSS, and JavaScript; it sends an image to `POST /api/remove-background` and receives a PNG.
-- Git 2.56 is installed; the local `main` branch has a first checkpoint (`7d60231`). No GitHub remote is connected and nothing was uploaded.
+- Git 2.56 is installed. Recent local checkpoints include `7d60231`, `6e319c0`, and `28c9620`; the local branch is `main`, and `origin` points to `https://github.com/rohitgandhi1205/snapcut-ai.git`.
+- The private GitHub repository currently has a 14-file snapshot on `main`, uploaded through the signed-in browser. `.venv/`, `.rembg-cache/`, `__pycache__/`, and `.env` files were not uploaded.
+- The browser upload created a GitHub snapshot commit separate from the local history. The local Git credential helper had no usable saved sign-in, and no password/token was read or saved. Sync changed SnapCut files and notes to the private repo through the signed-in browser after each project task; do not try a command-line push until the histories are reconciled.
+- The user wants SnapCut source and planning notes updated in the private repo as development continues. This applies to this project only; never include credentials, `.env`, `.venv`, or model cache.
 - Keep the model comparison decision: BEN3 looked best so far on the butterfly/flower sample; manual brush cleanup and fake outputs are unwanted.
 
 ## Next small step
 
-Next small step: prepare for GitHub safely. The user plans a new account; recommend a private repository, review the tracked images/resource document before upload, and keep `.venv/`, `.rembg-cache/`, and secrets out. Do not create the remote or upload files until the user confirms the repository visibility and is ready to sign in.
+Next small app step: align the browser and backend image-format/size checks, then explain and verify valid, oversized, and invalid file messages. After the feature, sync changed source and notes to the private GitHub repository. Do not add before/after comparison, manual cleanup, or fake results.
 
 ## Later learning steps
 
 1. Understand the browser-to-FastAPI request and response.
 2. Improve loading, error, and retry states.
-3. Add a before/after view and accessible download behavior.
+3. Improve accessible result/download behavior and add a beginner-friendly setup README.
 4. Learn basic automated checks and safer upload handling.
 5. Only after the local version is stable, learn deployment, storage, and privacy tradeoffs.
 

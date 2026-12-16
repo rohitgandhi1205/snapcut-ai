@@ -7,7 +7,7 @@
 - Explain in simple Hinglish with enough practical detail, one small step at a time.
 - Before each implementation, list the files that will change and their roles. Afterward, explain what changed and how it works.
 - Do not store personal login credentials. Do not use fake AI results. The user wants automatic background removal and does not want manual brush/cleanup.
-- No standing or blanket approval: act only on the work specifically requested in the current user message; ask before expanding beyond that scope.
+- The user wants SnapCut code and planning-note changes synced to their private GitHub repository as development proceeds, without asking separately for each upload. This ongoing permission covers this project only. Keep `.env`, `.venv/`, model weights, credentials, and unrelated files out. Do not store passwords or tokens. Ask before public sharing or expanding beyond SnapCut.
 - Keep `PROJECT_PLAN.md` updated as development and learning progress.
 
 ## Current app
@@ -21,8 +21,10 @@
 - While that request is waiting, the page shows an indeterminate animated progress bar; it does not invent a percentage or completion time.
 - Result is shown on a checkerboard canvas and can be downloaded as PNG. There are no SAM prompt points or manual erase controls.
 - BEN3 weights are stored locally at `.rembg-cache/models/ben3/ben3.onnx` (about 434 MB). `.gitignore` excludes `.rembg-cache/`.
-- Git 2.56 is installed. Local repository branch `main` has its first checkpoint, `7d60231` (`Create local SnapCut baseline`). It tracks the project code, notes, resource DOCX, and sample images. `.gitignore` excludes `.venv/`, Python cache, `.rembg-cache/`, and `.env`/`.env.*` (while allowing `.env.example`). No GitHub remote is connected and nothing has been uploaded.
-- The local Git author is neutral (`SnapCut Local <snapcut-local@localhost>`) and configured only in this repository; no personal email or login credential was used. Choose a GitHub-linked author email before publishing if attribution matters.
+- Git 2.56 is installed. Recent local checkpoints include `7d60231`, `6e319c0`, and `28c9620`; the local branch is `main`, and `origin` points to `https://github.com/rohitgandhi1205/snapcut-ai.git`.
+- Private GitHub repo: https://github.com/rohitgandhi1205/snapcut-ai. It contains a 14-file initial snapshot on `main` (source, notes, resource DOCX, and sample images). `.venv/`, Python cache, `.rembg-cache/` (434 MB), and `.env`/`.env.*` are excluded by `.gitignore`.
+- GitHub files were uploaded through the already signed-in browser, creating a GitHub snapshot commit separate from local history. A non-interactive CLI check found no usable saved GitHub sign-in; no password/token was read or stored. After each SnapCut task, sync changed source/docs through the signed-in browser. Do not run `git push` until local and remote histories are deliberately reconciled.
+- The local Git author is neutral (`SnapCut Local <snapcut-local@localhost>`) and set only in this repository.
 - `POST /api/upload` remains as a separate validation-only endpoint; it does not run background removal.
 
 ## Model comparison and decision
@@ -51,13 +53,11 @@
 
 ## Suggested next step
 
-Next: the user wants a new GitHub account and project backup. Recommend a private repository. The user must enter passwords, email verification codes, complete any CAPTCHA, and accept GitHub terms themselves; never ask them to paste credentials here. Before creating a remote or pushing, confirm repository visibility and review which tracked sample images/resource document should be uploaded. Keep `.venv/`, `.rembg-cache/` (434 MB model), and `.env` files out of GitHub. GitHub currently blocks regular Git files over 100 MiB; see https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits.
-
-After remote backup is settled, the next app feature can be consistent upload-format validation and clear invalid/oversized-file errors. Keep BEN3 automatic; no manual cleanup or fake output.
+Next app step: align browser and backend image-format/size checks, then explain and verify valid, oversized, and invalid-file messages. Sync changed project files and notes to the private GitHub repo after the task. Keep BEN3 automatic; do not add before/after comparison, manual cleanup, or fake output.
 
 ## Short continuation prompt
 
-> Continue my SnapCut AI project in `C:\Users\rohit\Documents\AI FS Website Develoment YT`. Read `CHATGPT_HANDOFF.md` and `PROJECT_PLAN.md` first. I am a beginner, so explain in simple Hinglish and work one small feature at a time. BEN3 is the chosen automatic local background-removal model; do not add manual cleanup, brush editing, or fake results. Before coding, list files to change and roles; after coding, explain the result and update the planning/handoff notes with useful decisions, tools, models, and current next step. Keep the notes clear but avoid irrelevant history. Do not store personal login credentials.
+> Continue my SnapCut AI project in `C:\Users\rohit\Documents\AI FS Website Develoment YT`. Read `CHATGPT_HANDOFF.md` and `PROJECT_PLAN.md` first. I am a beginner, so explain in simple Hinglish and work one small feature at a time. BEN3 is the chosen automatic local background-removal model; do not add manual cleanup, before/after comparison, or fake results. Before coding, list changed files and roles; after coding, explain the result, update the planning/handoff notes, and sync SnapCut source/docs to the private repo `https://github.com/rohitgandhi1205/snapcut-ai`. Keep useful tool/model decisions and next steps in the notes. Do not store credentials or include `.venv`, `.rembg-cache`, or `.env` in GitHub.
 
 ## Account handoff limitation
 
