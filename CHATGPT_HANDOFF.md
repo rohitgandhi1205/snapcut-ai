@@ -85,3 +85,18 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - The user confirms README startup steps and project testing work. The browser → FastAPI → BEN3 → PNG flow has been explained.
 - The video order is planning/UI → GitHub/local setup → upload debugging → backend API/AI → deployment → payments/database. SnapCut already uses local FastAPI + BEN3 instead of video n8n + ClipDrop.
 - GitHub main history is separate from local main. Plan status was updated in commit 7049f78. Do not force-push or reset. Continue with safe sync, then deployment readiness; do not deploy yet. Exclude output/, credentials, .env, .venv, and .rembg-cache.
+
+
+## Current continuation status — 16 Dec 2026
+
+- GitHub `main` has the latest `README.md`, `PROJECT_PLAN.md`, and `CHATGPT_HANDOFF.md` updates, committed through the signed-in browser. The repo history remains separate from local `main` at `28c9620`; CLI fetch did not finish. No force-push/reset was done.
+- `output/` contains account-transfer PDF files and was not uploaded. Secrets, `.env`, `.venv`, and `.rembg-cache` were not uploaded.
+- The next step is deployment readiness for FastAPI + local BEN3: learn hosting needs and limits without deploying or choosing a paid service. Skip responsive design.
+
+
+## Git history audit — 16 Dec 2026
+
+- A read-only `git fetch origin` succeeded; GitHub `main` is `d8c1b4a`. Local `main` has 3 commits and GitHub `main` has 9, with no common ancestor. No merge, push, reset, or history rewrite was done.
+- Local `app.js`, `index.html`, and `server.py` match the GitHub source. The local `README.md` is untracked; GitHub already has its README. Local plan/handoff files have edits; `output/` contains account-transfer files and stays out of GitHub.
+- Treat GitHub `main` as the shared copy for browser-based updates for now. Keep the local history intact; do not push until a deliberate, safe reconciliation plan is ready.
+- Next learning step: deployment readiness for FastAPI + local BEN3, with no deployment or paid-host choice yet.
