@@ -168,3 +168,11 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - Save each real original with its genuine BEN3 output and explain storage/deletion to visitors. Without end-user login, do not claim verified image ownership or per-user history.
 - Next: plan a sample record with original, output, filename/date, and Sample/User label. No code, database, or hosting changes in this decision.
 - This latest choice supersedes earlier notes in this file about a selected-user access gate, end-user ownership, or per-user image access: none is planned while there is no end-user login.
+
+
+## SQLite foundation — 17 Dec 2026
+
+- FastAPI now initializes a local SQLite file at `data/snapcut.db` on startup using the built-in Python `sqlite3` module.
+- The empty `image_records` table is ready for id, original filename/path, BEN3 output path, Sample/User label, and creation time. It has no owner field because visitors do not sign in.
+- The `data/` folder is excluded from GitHub. This first step does not save images or add CRUD/UI. The upload, BEN3 processing, and page design are unchanged.
+- Next small step: add a backend operation to create a Sample row; do not build the Admin screen or image storage yet.
