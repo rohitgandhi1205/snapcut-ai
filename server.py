@@ -8,6 +8,8 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from PIL import Image, UnidentifiedImageError
 
+from database import initialize_database
+
 
 PROJECT_DIR = Path(__file__).resolve().parent
 os.environ.setdefault("REMBG_HOME", str(PROJECT_DIR / ".rembg-cache"))
@@ -17,6 +19,12 @@ from rembg import new_session, remove
 
 app = FastAPI(title="SnapCut AI API", version="0.1.0")
 logger = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+def prepare_local_database():
+    """Prepare the local SQLite file before serving requests."""
+    initialize_database()
 
 
 @app.get("/", include_in_schema=False)
