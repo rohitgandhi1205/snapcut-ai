@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .rembg-cache/
+data/
 
 # Local secrets and environment settings
 .env
