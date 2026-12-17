@@ -176,3 +176,9 @@ Suggestion: use the course’s GitHub and deployment chapters as learning refere
 - The empty `image_records` table is ready for id, original filename/path, BEN3 output path, Sample/User label, and creation time. It has no owner field because visitors do not sign in.
 - The `data/` folder is excluded from GitHub. This first step does not save images or add CRUD/UI. The upload, BEN3 processing, and page design are unchanged.
 - Next small step: add a backend operation to create a Sample row; do not build the Admin screen or image storage yet.
+
+## Sample record starter — 17 Dec 2026
+
+- FastAPI startup now creates one starter Sample database row for the existing photo-small.png, if it is not already present. It stores the existing relative original path; processed_path stays empty until a real BEN3 output is saved.
+- This references the existing image; it does not copy or process files. No UI or CRUD route was added. Existing upload and BEN3 behavior stay unchanged.
+- Next small step: save a real BEN3 output file and link it to this Sample row; no Admin UI or real-user storage in that step.
