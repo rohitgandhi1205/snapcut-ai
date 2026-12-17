@@ -179,3 +179,11 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Fields: id, original filename/path, processed output path, Sample/User label, and created time. No owner field because visitor accounts are not used.
 - `.gitignore` keeps `data/` (including the database itself) out of GitHub. The database foundation does not yet save uploaded images or add a CRUD screen. UI and BEN3 behavior remain unchanged.
 - Next: add one backend operation to create a Sample row. Do not implement image saving or Admin UI in that step.
+
+## Sample record starter — 17 Dec 2026
+
+- User resumed and asked for the small Sample-record step.
+- database.py now inserts one Sample row for the existing photo-small.png when FastAPI initializes the database, if it is not already present. It stores the relative original path and leaves processed_path empty until a genuine BEN3 output is saved. Repeated startup should not create duplicates.
+- This does not copy or process images, change the page, add CRUD routes, or affect BEN3 behavior. The local database file is created at the next app startup; it was not present before this change.
+- No tests were run, per the project preference not to repeat tests unless requested.
+- Next small step: save a real BEN3 output file and link its path to this Sample row. Keep it backend-only; no Admin UI or real-user image saving yet.
