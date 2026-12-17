@@ -43,3 +43,8 @@ Choose an image up to 10 MB and select **Remove Background**. The backend return
 ## Local processing
 
 The image is sent to the local server at `127.0.0.1`. The model cache and `.venv/` are local and excluded from GitHub. BEN3 gave the best results in samples tested so far, but edges may vary by image.
+
+
+## Local SQLite setup
+
+When the FastAPI server starts, it creates `data/snapcut.db` and an empty `image_records` table. This is only the database foundation; uploaded images are not saved yet and there is no database screen in the website. The local `data/` folder is excluded from GitHub.
