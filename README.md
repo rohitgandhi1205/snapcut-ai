@@ -47,4 +47,4 @@ The image is sent to the local server at `127.0.0.1`. The model cache and `.venv
 
 ## Local SQLite setup
 
-When the FastAPI server starts, it creates `data/snapcut.db` and an empty `image_records` table. This is only the database foundation; uploaded images are not saved yet and there is no database screen in the website. The local `data/` folder is excluded from GitHub.
+When the FastAPI server starts, it creates `data/snapcut.db`, an `image_records` table, and one starter `Sample` record for the existing `photo-small.png` (without copying or processing the image). The processed-image path stays empty until a genuine BEN3 output is saved. Uploaded images are not saved yet, and there is no database screen in the website. The local `data/` folder is excluded from GitHub.
