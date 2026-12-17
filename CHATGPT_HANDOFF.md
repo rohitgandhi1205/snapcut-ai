@@ -171,3 +171,11 @@ ChatGPT account memory and chat history do not automatically transfer to another
 - Keep a separate protected Admin sign-in for the shared Sample/User image library and CRUD. Visitors see their current result; the saved library is Admin-only.
 - Save each real original with its genuine BEN3 output and tell visitors clearly about storage and deletion.
 - Next: plan one sample record with original, output, filename/date, and Sample/User label. No code, database, or hosting changed in this decision.
+
+
+## SQLite setup — 17 Dec 2026
+
+- Project files now include `database.py` (built-in SQLite setup); FastAPI calls it at startup through `server.py`. It creates `data/snapcut.db` and an empty `image_records` table.
+- Fields: id, original filename/path, processed output path, Sample/User label, and created time. No owner field because visitor accounts are not used.
+- `.gitignore` keeps `data/` (including the database itself) out of GitHub. The database foundation does not yet save uploaded images or add a CRUD screen. UI and BEN3 behavior remain unchanged.
+- Next: add one backend operation to create a Sample row. Do not implement image saving or Admin UI in that step.
